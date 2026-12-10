@@ -1,0 +1,10 @@
+# frontend
+
+按 README.txt 规划预留的目录，尚未实现。当前仅作为占位，保持仓库结构与设计方案一致。
+
+规划中的子目录：
+
+- `saas-admin/`
+- `factory-console/`
+- `operator-terminal/`
+- `production-dashboard/`

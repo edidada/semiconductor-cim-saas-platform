@@ -1,0 +1,114 @@
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+
+spring:
+  application:
+    name: api-gateway
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+  cloud:
+    gateway:
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials
+      routes:
+        - id: tenant-service
+          uri: ${TENANT_SERVICE_URI:http://localhost:8101}
+          predicates:
+            - Path=/api/tenant/**
+        - id: iam-service
+          uri: ${IAM_SERVICE_URI:http://localhost:8102}
+          predicates:
+            - Path=/api/iam/**
+        - id: config-service
+          uri: ${CONFIG_SERVICE_URI:http://localhost:8103}
+          predicates:
+            - Path=/api/config/**
+        - id: workflow-service
+          uri: ${WORKFLOW_SERVICE_URI:http://localhost:8104}
+          predicates:
+            - Path=/api/workflow/**
+        - id: audit-service
+          uri: ${AUDIT_SERVICE_URI:http://localhost:8105}
+          predicates:
+            - Path=/api/audit/**
+        - id: mes-service
+          uri: ${MES_SERVICE_URI:http://localhost:8201}
+          predicates:
+            - Path=/api/mes/**
+        - id: lot-service
+          uri: ${LOT_SERVICE_URI:http://localhost:8202}
+          predicates:
+            - Path=/api/lot/**
+        - id: wafer-service
+          uri: ${WAFER_SERVICE_URI:http://localhost:8203}
+          predicates:
+            - Path=/api/wafer/**
+        - id: route-service
+          uri: ${ROUTE_SERVICE_URI:http://localhost:8204}
+          predicates:
+            - Path=/api/route/**
+        - id: dispatch-service
+          uri: ${DISPATCH_SERVICE_URI:http://localhost:8205}
+          predicates:
+            - Path=/api/dispatch/**
+        - id: equipment-service
+          uri: ${EQUIPMENT_SERVICE_URI:http://localhost:8206}
+          predicates:
+            - Path=/api/equipment/**
+        - id: genealogy-service
+          uri: ${GENEALOGY_SERVICE_URI:http://localhost:8207}
+          predicates:
+            - Path=/api/genealogy/**
+        - id: rms-service
+          uri: ${RMS_SERVICE_URI:http://localhost:8208}
+          predicates:
+            - Path=/api/rms/**
+        - id: spc-service
+          uri: ${SPC_SERVICE_URI:http://localhost:8209}
+          predicates:
+            - Path=/api/spc/**
+        - id: fdc-service
+          uri: ${FDC_SERVICE_URI:http://localhost:8210}
+          predicates:
+            - Path=/api/fdc/**
+        - id: aps-service
+          uri: ${APS_SERVICE_URI:http://localhost:8211}
+          predicates:
+            - Path=/api/aps/**
+        - id: wms-service
+          uri: ${WMS_SERVICE_URI:http://localhost:8212}
+          predicates:
+            - Path=/api/wms/**
+        - id: qms-service
+          uri: ${QMS_SERVICE_URI:http://localhost:8213}
+          predicates:
+            - Path=/api/qms/**
+        - id: yms-service
+          uri: ${YMS_SERVICE_URI:http://localhost:8214}
+          predicates:
+            - Path=/api/yms/**
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,gateway
+  endpoint:
+    gateway:
+      enabled: true
+    health:
+      show-details: when-authorized
+      probes:
+        enabled: true
+  info:
+    env:
+      enabled: true
+
+logging:
+  config: classpath:log4j2-spring.xml
+
+info:
+  app:
+    name: ${spring.application.name}
+    domain: platform

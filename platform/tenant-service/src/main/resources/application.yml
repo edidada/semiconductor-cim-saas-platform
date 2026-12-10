@@ -1,0 +1,34 @@
+server:
+  port: ${SERVER_PORT:8101}
+  shutdown: graceful
+
+spring:
+  application:
+    name: tenant-service
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+  jackson:
+    default-property-inclusion: non_null
+    time-zone: UTC
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+      probes:
+        enabled: true
+  info:
+    env:
+      enabled: true
+
+logging:
+  config: classpath:log4j2-spring.xml
+
+info:
+  app:
+    name: ${spring.application.name}
+    domain: platform

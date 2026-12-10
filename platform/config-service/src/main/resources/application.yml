@@ -1,0 +1,38 @@
+server:
+  port: ${SERVER_PORT:8103}
+  shutdown: graceful
+
+spring:
+  application:
+    name: config-service
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:native}
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+  cloud:
+    config:
+      server:
+        native:
+          search-locations: ${CONFIG_REPO_LOCATION:optional:file:./config-repo/,optional:classpath:/config-repo/}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+      probes:
+        enabled: true
+  info:
+    env:
+      enabled: true
+
+logging:
+  config: classpath:log4j2-spring.xml
+
+info:
+  app:
+    name: ${spring.application.name}
+    domain: platform
